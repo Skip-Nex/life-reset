@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<title>LIFE RESET — Build your own freedom</title>
+<style>
+:root{--bg:#090d0b;--panel:#111915;--panel2:#17221b;--line:#26372d;--text:#edf5ef;--muted:#91a397;--green:#8be3ad;--green2:#42b879;--red:#ff8e8e;--gold:#e8c77b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.wrap{max-width:760px;margin:auto;padding:22px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 25px}.brand{font-size:25px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--green)}.tag{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}.date{color:var(--green);font-size:13px}
+h1{font-size:28px;margin:8px 0}.sub{color:var(--muted);line-height:1.5;margin:6px 0 20px}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.score{font-size:54px;font-weight:850;color:var(--green);margin:10px 0}.bar{height:9px;background:#26372d;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green2);width:0%;border-radius:20px;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pillar{padding:14px;border:1px solid var(--line);background:var(--panel);border-radius:15px;min-height:92px}.pillar b{display:block;margin:7px 0}.pillar small{color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}.section-title h2{font-size:19px;margin:0}.muted{color:var(--muted)}
+.btn{background:var(--green);color:#082012;border:0;border-radius:12px;padding:11px 14px;font-weight:750}.btn.secondary{background:#203329;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#392020;color:#ffb2b2}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.item{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item .grow{flex:1;min-width:0}.item small{display:block;color:var(--muted);margin-top:4px}
+.check{width:24px;height:24px;border:1px solid #52715d;border-radius:8px;background:transparent;flex:none}.check.done{background:var(--green2);border-color:var(--green2);color:#06140b}
+input,textarea,select{width:100%;background:#0b120e;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}textarea{min-height:100px;resize:vertical}.form{display:grid;gap:9px;margin-top:12px}
+.hidden{display:none!important}.empty{color:var(--muted);padding:16px 0;text-align:center}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,20,16,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:5px;justify-items:center;min-width:54px}nav button strong{font-size:19px}nav button.active{color:var(--green)}
+.page{display:none}.page.active{display:block}.pill{font-size:11px;color:var(--green);border:1px solid #345541;border-radius:20px;padding:4px 8px}
+.money{font-size:24px;font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}
+footer{text-align:center;color:#617267;font-size:11px;margin:30px 0 8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="brand">LIFE <span>RESET.</span></div><div class="tag">BUILD YOUR OWN FREEDOM</div></div><div class="date" id="today"></div></header>
+
+<main id="dashboard" class="page active">
+  <h1>Твоя свобода начинается сегодня.</h1>
+  <p class="sub">Не пытайся изменить всю жизнь за один день. Создай систему, которая помогает двигаться каждый день.</p>
+  <section class="card">
+    <div class="eyebrow">Твой прогресс сегодня</div><div class="score" id="score">0%</div>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="muted" id="progressText">Отметь выполненные привычки, чтобы увидеть прогресс.</p>
+  </section>
+  <div class="section-title"><h2>Шесть направлений свободы</h2><span class="pill">NEX / 01</span></div>
+  <div class="grid">
+    <div class="pillar"><span>🕊️</span><b>FREEDOM</b><small>Свобода выбора</small></div>
+    <div class="pillar"><span>⚡</span><b>BODY</b><small>Тело и энергия</small></div>
+    <div class="pillar"><span>🧠</span><b>MIND</b><small>Знания и мышление</small></div>
+    <div class="pillar"><span>💰</span><b>WEALTH</b><small>Деньги и ресурсы</small></div>
+    <div class="pillar"><span>🎯</span><b>PURPOSE</b><small>Цели и направление</small></div>
+    <div class="pillar"><span>🛡️</span><b>DISCIPLINE</b><small>Система и характер</small></div>
+  </div>
+  <div class="section-title"><h2>Сегодня</h2><button class="btn secondary" onclick="showPage('habits')">Все привычки</button></div>
+  <div class="card" id="todayHabits"></div>
+</main>
+
+<section id="habits" class="page">
+  <h1>Привычки</h1><p class="sub">Маленькие действия. Большая дистанция.</p>
+  <div class="card"><div class="row"><b>Мои привычки</b><span class="pill" id="habitCount">0</span></div><div id="habitList"></div>
+  <div class="form"><input id="habitName" placeholder="Например: 20 минут чтения"><select id="habitCategory"><option>DISCIPLINE</option><option>BODY</option><option>MIND</option><option>WEALTH</option><option>PURPOSE</option><option>FREEDOM</option></select><button class="btn" onclick="addHabit()">＋ Добавить привычку</button></div></div>
+</section>
+
+<section id="goals" class="page">
+  <h1>Цели</h1><p class="sub">Выбирай направление и превращай намерение в конкретный результат.</p>
+  <div class="card"><div id="goalList"></div><div class="form"><input id="goalName" placeholder="Чего хочешь достичь?"><input id="goalDate" type="date"><button class="btn" onclick="addGoal()">＋ Добавить цель</button></div></div>
+</section>
+
+<section id="finance" class="page">
+  <h1>Финансы</h1><p class="sub">Контроль денег начинается с понимания, куда они уходят.</p>
+  <div class="grid"><div class="card"><div class="eyebrow">Доходы</div><div class="money positive" id="income">0 ₸</div></div><div class="card"><div class="eyebrow">Расходы</div><div class="money negative" id="expense">0 ₸</div></div></div>
+  <div class="card"><div class="eyebrow">Баланс</div><div class="score" style="font-size:38px" id="balance">0 ₸</div><div id="transactions"></div>
+  <div class="form"><input id="txName" placeholder="Например: зарплата или продукты"><input id="txAmount" type="number" min="1" placeholder="Сумма в ₸"><select id="txType"><option value="expense">Расход</option><option value="income">Доход</option></select><button class="btn" onclick="addTransaction()">＋ Добавить операцию</button></div></div>
+</section>
+
+<section id="journal" class="page">
+  <h1>Дневник</h1><p class="sub">Место, где можно честно поговорить с собой.</p>
+  <div class="card"><div class="form"><input id="journalTitle" placeholder="Заголовок дня"><textarea id="journalText" placeholder="Что сегодня произошло? Что понял? Что хочешь изменить?"></textarea><button class="btn" onclick="addEntry()">Сохранить запись</button></div><div id="entries"></div></div>
+</section>
+<footer>NEX · LIFE RESET · PERSONAL OPERATING SYSTEM</footer>
+</div>
+<nav>
+<button class="active" data-page="dashboard" onclick="showPage('dashboard')"><strong>⌂</strong>Главная</button>
+<button data-page="habits" onclick="showPage('habits')"><strong>✓</strong>Привычки</button>
+<button data-page="goals" onclick="showPage('goals')"><strong>◎</strong>Цели</button>
+<button data-page="finance" onclick="showPage('finance')"><strong>₸</strong>Финансы</button>
+<button data-page="journal" onclick="showPage('journal')"><strong>▤</strong>Дневник</button>
+</nav>
+<script>
+const KEY='life-reset-nex-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{habits:[],goals:[],transactions:[],entries:[],done:{}};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));render()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('today').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+function addHabit(){let n=$('habitName').value.trim();if(!n)return;state.habits.push({id:Date.now(),name:n,cat:$('habitCategory').value});$('habitName').value='';save()}
+function toggleHabit(id){state.done[today()]??=[];let a=state.done[today()];a.includes(id)?state.done[today()]=a.filter(x=>x!==id):a.push(id);save()}
+function deleteItem(type,id){if(!confirm('Удалить запись?'))return;state[type]=state[type].filter(x=>x.id!==id);save()}
+function addGoal(){let n=$('goalName').value.trim();if(!n)return;state.goals.push({id:Date.now(),name:n,date:$('goalDate').value,done:false});$('goalName').value='';$('goalDate').value='';save()}
+function toggleGoal(id){let g=state.goals.find(x=>x.id===id);g.done=!g.done;save()}
+function addTransaction(){let n=$('txName').value.trim(),a=Number($('txAmount').value);if(!n||!a||a<=0)return;state.transactions.unshift({id:Date.now(),name:n,amount:a,type:$('txType').value});$('txName').value='';$('txAmount').value='';save()}
+function addEntry(){let t=$('journalTitle').value.trim(),c=$('journalText').value.trim();if(!c)return;state.entries.unshift({id:Date.now(),title:t||'Запись',content:c,date:today()});$('journalTitle').value='';$('journalText').value='';save()}
+function render(){
+ const done=state.done[today()]||[],total=state.habits.length,pct=total?Math.round(done.length/total*100):0;
+ $('score').textContent=pct+'%';$('progress').style.width=pct+'%';$('progressText').textContent=total?`${done.length} из ${total} привычек выполнено сегодня.`:'Добавь первую привычку, чтобы начать отслеживать прогресс.';
+ $('habitCount').textContent=total;
+ const habitHTML=h=>`<div class="item"><button class="check ${done.includes(h.id)?'done':''}" onclick="toggleHabit(${h.id})">${done.includes(h.id)?'✓':''}</button><div class="grow"><b>${esc(h.name)}</b><small>${esc(h.cat)}</small></div><button class="btn danger" onclick="deleteItem('habits',${h.id})">×</button></div>`;
+ $('habitList').innerHTML=state.habits.length?state.habits.map(h=>`<div class="item"><div class="grow"><b>${esc(h.name)}</b><small>${esc(h.cat)}</small></div><button class="check ${done.includes(h.id)?'done':''}" onclick="toggleHabit(${h.id})">${done.includes(h.id)?'✓':''}</button><button class="btn danger" onclick="deleteItem('habits',${h.id})">×</button></div>`).join(''):'<div class="empty">Пока нет привычек. Добавь первую.</div>';
+ $('todayHabits').innerHTML=state.habits.length?state.habits.slice(0,5).map(h=>habitHTML(h)).join(''):'<div class="empty">Начни с одной небольшой привычки.</div>';
+ $('goalList').innerHTML=state.goals.length?state.goals.map(g=>`<div class="item"><button class="check ${g.done?'done':''}" onclick="toggleGoal(${g.id})">${g.done?'✓':''}</button><div class="grow"><b>${esc(g.name)}</b><small>${g.date?'Срок: '+esc(g.date):'Без срока'}</small></div><button class="btn danger" onclick="deleteItem('goals',${g.id})">×</button></div>`).join(''):'<div class="empty">Целей пока нет.</div>';
+ let inc=state.transactions.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),out=state.transactions.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₸';
+ $('income').textContent=fmt(inc);$('expense').textContent=fmt(out);$('balance').textContent=fmt(inc-out);
+ $('transactions').innerHTML=state.transactions.length?state.transactions.map(t=>`<div class="item"><div class="grow"><b>${esc(t.name)}</b><small>${t.type==='income'?'Доход':'Расход'}</small></div><b class="${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${fmt(t.amount)}</b><button class="btn danger" onclick="deleteItem('transactions',${t.id})">×</button></div>`).join(''):'<div class="empty">Операций пока нет.</div>';
+ $('entries').innerHTML=state.entries.length?state.entries.map(e=>`<div class="item" style="display:block"><div class="row"><b>${esc(e.title)}</b><small>${esc(e.date)}</small><button class="btn danger" onclick="deleteItem('entries',${e.id})">×</button></div><p>${esc(e.content).replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="empty">Записей пока нет.</div>';
+}
+render();
+</script>
+</body>
+</html>
