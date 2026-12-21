@@ -5,19 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0e">
 <title>LIFE RESET — NEX</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-const auroraButton=$('toggleAurora');
-function setAuroraTheme(enabled){
- document.body.classList.toggle('theme-aurora',enabled);
- if(auroraButton)auroraButton.textContent=enabled?'Выключить':'Включить';
- try{localStorage.setItem('nex-theme',enabled?'aurora':'midnight')}catch(e){}
-}
-let savedTheme='midnight';
-try{savedTheme=localStorage.getItem('nex-theme')||'midnight'}catch(e){}
-setAuroraTheme(savedTheme==='aurora');
-if(auroraButton)auroraButton.onclick=()=>setAuroraTheme(!document.body.classList.contains('theme-aurora'));
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 
 :root{
@@ -35,7 +23,7 @@ body{
  color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  -webkit-font-smoothing:antialiased
 }
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 2px 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 2px 20px}.head-actions{display:flex;align-items:center;gap:8px}.profile-shortcut{width:44px;height:44px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(145deg,#292443,#171c2b);color:var(--mint);font-size:19px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.calendar-cell{min-height:43px;border:1px solid var(--line);border-radius:11px;background:#0e121d;color:var(--text);font-size:13px;position:relative}.calendar-cell.muted-day{opacity:.35}.calendar-cell.selected{border-color:var(--mint);background:#30294a}.calendar-cell.today{box-shadow:inset 0 0 0 1px var(--mint)}.calendar-cell .dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--mint);margin:3px auto 0}.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}.calendar-legend span{display:flex;align-items:center;gap:5px}.calendar-legend i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block}
 .brand{font-size:10px;letter-spacing:.25em;font-weight:800;color:var(--mint);text-transform:uppercase}
 h1{font-size:clamp(28px,7vw,36px);line-height:1.04;letter-spacing:-.06em;margin:8px 0}
 .sub{color:var(--muted);font-size:13px}
@@ -123,7 +111,7 @@ body.theme-aurora .primary{box-shadow:0 0 22px rgba(94,241,205,.18)}
 </style>
 </head>
 <body>
-<header><div><div class="brand">N E X / ЛИЧНАЯ СИСТЕМА</div><h1>LIFE RESET</h1><div class="sub">Жизнь не по шаблону. По собственным правилам.</div></div><div class="pill" id="syncState">НЕ ПОДКЛЮЧЕНО</div></header>
+<header><div><div class="brand">N E X / ЛИЧНАЯ СИСТЕМА</div><h1>LIFE RESET</h1><div class="sub">Жизнь не по шаблону. По собственным правилам.</div></div><div class="head-actions"><div class="pill" id="syncState">НЕ ПОДКЛЮЧЕНО</div><button class="profile-shortcut" data-tab="profile" aria-label="Открыть профиль">◎</button></div></header>
 <section id="auth" class="card">
  <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h2 id="authTitle">Войти в систему</h2>
  <p class="muted" style="font-size:13px;line-height:1.5">Создай аккаунт или войди. Данные будут привязаны к твоему аккаунту и доступны на других устройствах.</p>
@@ -134,12 +122,16 @@ body.theme-aurora .primary{box-shadow:0 0 22px rgba(94,241,205,.18)}
 </section>
 <main id="app" class="hidden">
  <nav id="tabs">
-  <button class="active" data-tab="home">Обзор</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="profile">Мой профиль</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX ИИ</button><button data-tab="settings">Настройки</button>
+  <button class="active" data-tab="home">Обзор</button><button data-tab="calendar">Календарь</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="profile">Мой профиль</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX ИИ</button><button data-tab="settings">Настройки</button>
  </nav>
  <section id="home" class="view">
   <div class="card hero"><div class="eyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</div><h2>Свобода начинается с выбора.</h2><p>Не нужно становиться другим человеком за один день. Достаточно сделать следующий честный шаг.</p><div class="statrow"><div class="stat"><strong id="todayCount">0</strong><span>ПРИВЫЧЕК СЕГОДНЯ</span></div><div class="stat"><strong id="goalCount">0</strong><span>АКТИВНЫХ ЦЕЛЕЙ</span></div><div class="stat"><strong id="balance">0</strong><span>БАЛАНС, ₸</span></div></div></div>
   <div class="card"><div class="row"><h2>Сегодня</h2><span class="eyebrow" id="todayDate"></span></div><div id="homeHabits"></div></div>
   <div class="card"><div class="row"><h2>Сферы жизни</h2><span class="eyebrow">NEX / 06</span></div><div class="item"><b>СВОБОДА</b><div class="sub">Свобода выбора и действий</div></div><div class="item"><b>ТЕЛО</b><div class="sub">Тело, энергия, здоровье</div></div><div class="item"><b>РАЗУМ</b><div class="sub">Мышление и знания</div></div><div class="item"><b>ФИНАНСЫ</b><div class="sub">Деньги и устойчивость</div></div><div class="item"><b>ПРЕДНАЗНАЧЕНИЕ</b><div class="sub">Цели и смысл</div></div><div class="item"><b>ДИСЦИПЛИНА</b><div class="sub">Система и последовательность</div></div></div>
+ </section>
+ <section id="calendar" class="view hidden">
+  <div class="card"><div class="eyebrow">ИСТОРИЯ ТВОЕГО ДВИЖЕНИЯ</div><h2>Календарь</h2><div class="row"><button class="secondary" id="calPrev">‹</button><h3 id="calMonth" style="margin:0"></h3><button class="secondary" id="calNext">›</button></div><div class="calendar-grid" id="calendarWeek" style="margin-top:16px"></div><div class="calendar-grid" id="calendarDays" style="margin-top:6px"></div><div class="calendar-legend" style="margin-top:14px"><span><i></i> Есть записи или действия</span><span>Обведённый день — сегодня</span></div></div>
+  <div class="card"><div class="eyebrow">ВЫБРАННЫЙ ДЕНЬ</div><h2 id="calSelectedTitle">События</h2><div id="calDetails" class="muted">Выбери дату, чтобы увидеть историю.</div></div>
  </section>
  <section id="habits" class="view hidden"><div class="card"><div class="eyebrow">ДИСЦИПЛИНА / ТЕЛО / РАЗУМ</div><h2>Привычки</h2><div class="formgrid"><div class="wide"><label>Название</label><input id="habitTitle" placeholder="Название привычки"></div><div><label>Сфера жизни</label><select id="habitCategory"><option value="discipline">Дисциплина</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="purpose">Предназначение</option><option value="freedom">Свобода</option></select></div><div style="display:flex;align-items:end"><button class="primary" style="width:100%" id="addHabit">Добавить</button></div></div></div><div class="card"><div class="row"><h2>Мой список</h2><span class="eyebrow" id="habitProgress"></span></div><div id="habitList"></div></div></section>
  <section id="goals" class="view hidden"><div class="card"><div class="eyebrow">ПРЕДНАЗНАЧЕНИЕ</div><h2>Цели</h2><label>Название цели</label><input id="goalTitle" placeholder="Название цели"><label>Описание</label><textarea id="goalDesc" placeholder="Зачем это важно?"></textarea><div class="formgrid"><div><label>Сфера жизни</label><select id="goalCategory"><option value="purpose">Предназначение</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="freedom">Свобода</option><option value="discipline">Дисциплина</option></select></div><div><label>Дедлайн</label><input id="goalDeadline" type="date"></div></div><button class="primary" id="addGoal">Добавить цель</button></div><div class="card"><h2>Мои цели</h2><div id="goalList"></div></div></section>
@@ -178,6 +170,18 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let user=null,registerMode=false;
 let data={habits:[],logs:[],goals:[],transactions:[],journal_entries:[],achievements:[],profile:null};
 const $=id=>document.getElementById(id);
+
+function setAuroraTheme(enabled){
+ document.body.classList.toggle('theme-aurora',enabled);
+ const button=$('toggleAurora');
+ if(button)button.textContent=enabled?'Выключить':'Включить';
+ try{localStorage.setItem('nex-theme',enabled?'aurora':'midnight')}catch(e){}
+}
+let savedTheme='midnight';
+try{savedTheme=localStorage.getItem('nex-theme')||'midnight'}catch(e){}
+setAuroraTheme(savedTheme==='aurora');
+$('toggleAurora').onclick=()=>setAuroraTheme(!document.body.classList.contains('theme-aurora'));
+
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0);
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
@@ -226,7 +230,13 @@ $('addHabit').onclick=()=>{const title=$('habitTitle').value.trim();if(!title)re
 $('addGoal').onclick=()=>{const title=$('goalTitle').value.trim();if(!title)return toast('Введи название цели');act(async()=>{await insert('goals',{title,description:$('goalDesc').value||null,category:$('goalCategory').value,deadline:$('goalDeadline').value||null,progress:0,completed:false});$('goalTitle').value='';$('goalDesc').value='';$('goalDeadline').value=''})};
 $('addTx').onclick=()=>{const title=$('txTitle').value.trim(),amount=Number($('txAmount').value);if(!title||amount<=0)return toast('Проверь название и сумму');act(async()=>{await insert('transactions',{title,amount,type:$('txType').value,transaction_date:today()});$('txTitle').value='';$('txAmount').value=''})};
 $('addJournal').onclick=()=>{const content=$('journalContent').value.trim();if(!content)return toast('Запись пустая');act(async()=>{await insert('journal_entries',{title:$('journalTitle').value.trim()||null,content,entry_date:today()});$('journalTitle').value='';$('journalContent').value=''})};
-$('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))};
+let calCursor=new Date();calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth(),1);let calSelected=today();
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderCalendar(){const y=calCursor.getFullYear(),m=calCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('calMonth').textContent=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});$('calendarWeek').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="muted" style="text-align:center;font-size:11px">${x}</div>`).join('');let html='';for(let i=0;i<start;i++)html+='<div></div>';for(let n=1;n<=days;n++){const d=new Date(y,m,n),key=dateKey(d);const has=data.logs.some(x=>x.log_date===key&&x.completed)||data.transactions.some(x=>x.transaction_date===key)||data.journal_entries.some(x=>x.entry_date===key)||data.goals.some(x=>x.deadline===key)||data.achievements.some(x=>(x.unlocked_at||'').slice(0,10)===key);html+=`<button class="calendar-cell ${key===calSelected?'selected':''} ${key===today()?'today':''}" data-date="${key}">${n}${has?'<i class="dot"></i>':''}</button>`}$('calendarDays').innerHTML=html;renderCalendarDetails()}
+function renderCalendarDetails(){const key=calSelected;$('calSelectedTitle').textContent=new Date(key+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});const items=[];data.logs.filter(x=>x.log_date===key&&x.completed).forEach(x=>{const h=data.habits.find(h=>h.id===x.habit_id);items.push(`<div class="item">✓ Привычка выполнена: <b>${esc(h?.title||'Привычка')}</b></div>`)});data.transactions.filter(x=>x.transaction_date===key).forEach(x=>items.push(`<div class="item">${x.type==='income'?'＋ Доход':'− Расход'}: <b>${esc(x.title)}</b> · ${money(x.amount)} ₸</div>`));data.journal_entries.filter(x=>x.entry_date===key).forEach(x=>items.push(`<div class="item">✎ Дневник: <b>${esc(x.title||'Запись')}</b><div class="sub">${esc(x.content||'')}</div></div>`));data.goals.filter(x=>x.deadline===key).forEach(x=>items.push(`<div class="item">◎ Дедлайн цели: <b>${esc(x.title)}</b></div>`));data.achievements.filter(x=>(x.unlocked_at||'').slice(0,10)===key).forEach(x=>items.push(`<div class="item">✦ Достижение: <b>${esc(x.title)}</b></div>`));$('calDetails').innerHTML=items.length?items.join(''):'<div class="empty">На эту дату пока нет сохранённых событий.</div>'}
+$('calendarDays').onclick=e=>{const b=e.target.closest('[data-date]');if(!b)return;calSelected=b.dataset.date;renderCalendar()};$('calPrev').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()-1,1);renderCalendar()};$('calNext').onclick=()=>{calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+1,1);renderCalendar()};
+function openTab(id){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));if(id==='calendar')renderCalendar()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)openTab(b.dataset.tab)});
 $('logout').onclick=async()=>{await db.auth.signOut();user=null;showAuth();status('НЕ ПОДКЛЮЧЕНО')};
 $('exportDataSettings').onclick=()=>$('exportData').click();$('logoutSettings').onclick=()=>$('logout').click();
 $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-reset-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
