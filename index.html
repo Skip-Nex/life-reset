@@ -173,13 +173,99 @@ body.theme-aurora .profile-shortcut{border-color:rgba(121,224,207,.32);backgroun
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* NEX V13 — personal command space */
+header{padding:15px 3px 22px}
+.account-trigger{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+ width:54px;height:54px;border-radius:18px;
+ background:linear-gradient(145deg,#30264b,#151d2c);
+ border:1px solid rgba(181,160,255,.38);color:#d1c2ff;
+ box-shadow:0 9px 28px rgba(112,86,190,.16)
+}
+.account-trigger span{font-size:22px;line-height:1}
+.account-trigger small{font-size:7px;letter-spacing:.17em;font-weight:800;margin-top:3px;color:#b7a7ed}
+nav{padding-top:8px;margin-bottom:20px}
+nav button{border-radius:13px}
+.account-hero{
+ min-height:220px;overflow:hidden;position:relative;
+ background:
+  radial-gradient(circle at 88% 30%,rgba(182,158,255,.23),transparent 22%),
+  radial-gradient(circle at 70% 100%,rgba(79,118,178,.12),transparent 45%),
+  linear-gradient(135deg,#1b2035,#101827 72%);
+ border-color:rgba(181,160,255,.25);padding:26px
+}
+.account-hero h2{font-size:clamp(27px,6vw,36px);letter-spacing:-.055em;margin:15px 0 9px;max-width:70%}
+.account-hero p{max-width:430px;font-size:13px;line-height:1.7}
+.account-mark{
+ position:absolute;right:20px;bottom:12px;font-size:104px;line-height:1;
+ color:rgba(195,178,255,.12);font-weight:200;transform:rotate(-12deg);
+ text-shadow:0 0 45px rgba(164,139,255,.12);pointer-events:none
+}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.account-tile{
+ min-width:0;min-height:150px;padding:18px;display:flex;flex-direction:column;
+ align-items:flex-start;justify-content:space-between;gap:20px;text-align:left;
+ border:1px solid var(--line-strong);border-radius:21px;
+ background:linear-gradient(145deg,#172237,#101827);color:var(--text);
+ box-shadow:0 12px 30px rgba(0,0,0,.16)
+}
+.account-tile:active{transform:scale(.985)}
+.tile-icon{
+ width:40px;height:40px;display:grid;place-items:center;border-radius:14px;
+ color:var(--accent);background:rgba(181,160,255,.12);font-size:20px
+}
+.account-tile span:nth-child(2){display:flex;flex-direction:column;gap:4px}
+.account-tile b{font-size:15px}
+.account-tile small{font-size:10px;line-height:1.4;color:var(--muted)}
+.account-tile i{position:absolute;align-self:flex-end;font-style:normal;color:var(--accent);font-size:18px}
+.account-note{padding:18px 20px}
+.account-note p{font-size:12px;color:var(--muted);margin:8px 0 0}
+body.theme-aurora .account-trigger{background:linear-gradient(145deg,#16453f,#122337);border-color:rgba(121,224,207,.35);color:#9af1d9}
+body.theme-aurora .account-tile{background:linear-gradient(145deg,#153442,#102333);border-color:rgba(121,205,205,.2)}
+body.theme-aurora .account-mark{color:rgba(154,241,217,.13)}
+@media(max-width:520px){
+ .account-grid{grid-template-columns:1fr}
+ .account-tile{min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:16px}
+ .account-tile span:nth-child(2){flex:1}
+ .account-tile i{position:static;margin-left:auto}
+ .account-hero{min-height:205px;padding:22px}
+ .account-hero h2{max-width:80%}
+ .account-mark{font-size:82px;right:12px}
+}
+
+
+/* NEX V14 — less copy, more signal */
+header{padding-bottom:15px}
+header .sub{display:none}
+.hero{padding:22px 23px}
+.hero h2{margin:7px 0 0;font-size:clamp(23px,5vw,30px)}
+.hero p{display:none}
+.card{margin:10px 0;padding:18px 20px}
+h2{margin-bottom:12px}
+.eyebrow{letter-spacing:.18em}
+.item{padding:11px 0}
+.empty{padding:20px 10px}
+.account-hero{min-height:165px;padding:22px}
+.account-hero p{display:none}
+.account-hero h2{margin:10px 0;max-width:75%}
+.account-grid{margin-top:10px}
+.account-tile{min-height:125px}
+#auth .muted{margin:7px 0 12px}
+@media(max-width:520px){
+ .hero{padding:20px}
+ .card{padding:16px;border-radius:19px}
+ .account-hero{min-height:145px}
+ .account-tile{min-height:100px}
+}
+
 </style>
 </head>
 <body>
-<header><div><div class="brand">N E X / ЛИЧНАЯ СИСТЕМА</div><h1>LIFE RESET</h1><div class="sub">Жизнь не по шаблону. По собственным правилам.</div></div><div class="head-actions"><div class="pill" id="syncState">НЕ ПОДКЛЮЧЕНО</div><button class="profile-shortcut" data-tab="profile" aria-label="Открыть профиль">◎</button></div></header>
+<header><div><div class="brand">N E X / ЛИЧНАЯ СИСТЕМА</div><h1>LIFE RESET</h1></div><div class="head-actions"><div class="pill" id="syncState">НЕ ПОДКЛЮЧЕНО</div><button class="profile-shortcut account-trigger" data-tab="account" aria-label="Открыть личное меню"><span>✳</span><small>NEX ID</small></button></div></header>
 <section id="auth" class="card">
  <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h2 id="authTitle">Войти в систему</h2>
- <p class="muted" style="font-size:13px;line-height:1.5">Создай аккаунт или войди. Данные будут привязаны к твоему аккаунту и доступны на других устройствах.</p>
+ <p class="muted" style="font-size:13px;line-height:1.5">Вход в NEX</p>
  <label>Электронная почта</label><input id="email" type="email" autocomplete="email" placeholder="Электронная почта">
  <label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
  <div class="row"><button class="primary" id="authSubmit">Войти</button><button class="secondary" id="toggleAuth">Регистрация</button></div>
@@ -187,10 +273,24 @@ body.theme-aurora .profile-shortcut{border-color:rgba(121,224,207,.32);backgroun
 </section>
 <main id="app" class="hidden">
  <nav id="tabs">
-  <button class="active" data-tab="home">Обзор</button><button data-tab="calendar">Календарь</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="profile">Мой профиль</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX ИИ</button><button data-tab="settings">Настройки</button>
+  <button class="active" data-tab="home">Главная</button><button data-tab="calendar">Календарь</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX CORE</button>
  </nav>
+
+ <section id="account" class="view hidden">
+  <div class="card account-hero">
+   <div class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО / NEX ID</div>
+   <h2>Твоя территория.</h2>
+   
+   <div class="account-mark">✳</div>
+  </div>
+  <div class="account-grid">
+   <button class="account-tile" data-tab="profile"><span class="tile-icon">◉</span><span><b>Мой профиль</b><small>Личность, ценности и ориентиры</small></span><i>↗</i></button>
+   <button class="account-tile" data-tab="settings"><span class="tile-icon">⚙</span><span><b>Настройки</b><small>Оформление и параметры системы</small></span><i>↗</i></button>
+  </div>
+  
+ </section>
  <section id="home" class="view">
-  <div class="card hero"><div class="eyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</div><h2>Свобода начинается с выбора.</h2><p>Не нужно становиться другим человеком за один день. Достаточно сделать следующий честный шаг.</p><div class="statrow"><div class="stat"><strong id="todayCount">0</strong><span>ПРИВЫЧЕК СЕГОДНЯ</span></div><div class="stat"><strong id="goalCount">0</strong><span>АКТИВНЫХ ЦЕЛЕЙ</span></div><div class="stat"><strong id="balance">0</strong><span>БАЛАНС, ₸</span></div></div></div>
+  <div class="card hero"><div class="eyebrow">ОБЗОР</div><h2>Свобода начинается с выбора.</h2><div class="statrow"><div class="stat"><strong id="todayCount">0</strong><span>ПРИВЫЧЕК СЕГОДНЯ</span></div><div class="stat"><strong id="goalCount">0</strong><span>АКТИВНЫХ ЦЕЛЕЙ</span></div><div class="stat"><strong id="balance">0</strong><span>БАЛАНС, ₸</span></div></div></div>
   <div class="card"><div class="row"><h2>Сегодня</h2><span class="eyebrow" id="todayDate"></span></div><div id="homeHabits"></div></div>
   <div class="card"><div class="row"><h2>Сферы жизни</h2><span class="eyebrow">NEX / 06</span></div><div class="item"><b>СВОБОДА</b><div class="sub">Свобода выбора и действий</div></div><div class="item"><b>ТЕЛО</b><div class="sub">Тело, энергия, здоровье</div></div><div class="item"><b>РАЗУМ</b><div class="sub">Мышление и знания</div></div><div class="item"><b>ФИНАНСЫ</b><div class="sub">Деньги и устойчивость</div></div><div class="item"><b>ПРЕДНАЗНАЧЕНИЕ</b><div class="sub">Цели и смысл</div></div><div class="item"><b>ДИСЦИПЛИНА</b><div class="sub">Система и последовательность</div></div></div>
  </section>
@@ -205,15 +305,15 @@ body.theme-aurora .profile-shortcut{border-color:rgba(121,224,207,.32);backgroun
  <section id="mind" class="view hidden"><div class="card"><div class="eyebrow">РАЗУМ / ДОСТИЖЕНИЯ</div><h2>Достижения</h2><p class="muted">Здесь будут собираться важные этапы твоего пути.</p><div id="achievementList"></div></div></section>
 
  <section id="profile" class="view hidden">
-  <div class="card"><div class="eyebrow">ЛИЧНОСТЬ И ОРИЕНТИРЫ</div><h2>Мой профиль</h2><p class="muted">Заполни то, что считаешь важным. Профиль виден только в твоём аккаунте и синхронизируется через облако.</p>
+  <div class="card"><div class="eyebrow">ЛИЧНОСТЬ И ОРИЕНТИРЫ</div><h2>Мой профиль</h2>
    <label>Как тебя зовут?</label><input id="profileFullName" autocomplete="name" placeholder="Имя и фамилия">
    <div class="formgrid"><div><label>Дата рождения</label><input id="profileBirthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="ДД.ММ.ГГГГ" maxlength="10"></div><div><label>Город / страна</label><input id="profileLocation" placeholder=""></div></div>
-   <label>Мои ценности</label><textarea id="profileValues" placeholder="Что для меня действительно важно? Семья, свобода, развитие..."></textarea>
+   <label>Мои ценности</label><textarea id="profileValues" placeholder=""></textarea>
    <label>Мои принципы</label><textarea id="profilePrinciples" placeholder="По каким правилам я хочу жить и принимать решения?"></textarea>
-   <label>Мои сильные стороны</label><textarea id="profileStrengths" placeholder="Качества, навыки, опыт, которыми я могу гордиться"></textarea>
-   <label>Мои интересы</label><textarea id="profileInterests" placeholder="Что меня увлекает и чему я хочу научиться?"></textarea>
-   <label>Каким человеком я хочу стать?</label><textarea id="profileFuture" placeholder="Опиши свой ориентир на будущее"></textarea>
-   <label>Мой главный фокус сейчас</label><textarea id="profileFocus" placeholder="Над чем я работаю в этот период жизни?"></textarea>
+   <label>Мои сильные стороны</label><textarea id="profileStrengths" placeholder=""></textarea>
+   <label>Мои интересы</label><textarea id="profileInterests" placeholder=""></textarea>
+   <label>Каким человеком я хочу стать?</label><textarea id="profileFuture" placeholder=""></textarea>
+   <label>Мой главный фокус сейчас</label><textarea id="profileFocus" placeholder=""></textarea>
    <div class="row"><button class="primary" id="saveProfile">Сохранить профиль</button><span class="muted" id="profileStatus" style="font-size:12px">Изменения ещё не сохранены</span></div>
   </div>
  </section>
