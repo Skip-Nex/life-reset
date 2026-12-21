@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0e">
-<title>LIFE RESET — NEX</title>
+<title>LIFE RESET — NEX v16</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 
@@ -235,7 +235,7 @@ body.theme-aurora .account-mark{color:rgba(154,241,217,.13)}
 }
 
 
-/* NEX V14 — less copy, more signal */
+/* NEX V16 — Aurora Command Center */
 header{padding-bottom:15px}
 header .sub{display:none}
 .hero{padding:22px 23px}
@@ -258,6 +258,25 @@ h2{margin-bottom:12px}
  .account-hero{min-height:145px}
  .account-tile{min-height:100px}
 }
+
+
+/* NEX V16 — Aurora command visuals */
+body.theme-aurora{background-image:radial-gradient(ellipse at 12% 0%,rgba(73,232,199,.19),transparent 34rem),radial-gradient(ellipse at 94% 18%,rgba(126,112,255,.18),transparent 30rem),radial-gradient(ellipse at 48% 100%,rgba(38,150,180,.12),transparent 36rem),linear-gradient(145deg,#06111b,#081522 55%,#0a1020)}
+body.theme-aurora:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 35% 28%,rgba(85,236,211,.045),transparent 40%),radial-gradient(ellipse at 80% 75%,rgba(151,122,255,.05),transparent 42%)}
+.viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.viz-panel{min-width:0;padding:15px;border:1px solid rgba(130,220,215,.15);border-radius:19px;background:linear-gradient(145deg,rgba(19,48,59,.72),rgba(11,26,42,.82));box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 32px rgba(0,0,0,.13)}
+.viz-panel.wide{grid-column:1/-1}
+.viz-label{font-size:9px;letter-spacing:.16em;color:#9ab9c4;font-weight:800}
+.viz-value{font-size:22px;letter-spacing:-.05em;font-weight:800;margin-top:4px}
+.viz-sub{font-size:10px;color:var(--muted)}
+.radar-wrap{display:flex;align-items:center;justify-content:center;min-height:215px}
+.radar-wrap svg,.finance-chart svg{width:100%;height:auto;overflow:visible}
+.heatmap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:13px}
+.heat-cell{aspect-ratio:1;border-radius:5px;background:rgba(145,174,185,.09);border:1px solid rgba(145,174,185,.06)}
+.heat-cell[data-level="1"]{background:rgba(76,190,177,.25)}.heat-cell[data-level="2"]{background:rgba(76,190,177,.45)}.heat-cell[data-level="3"]{background:rgba(93,226,202,.72)}.heat-cell[data-level="4"]{background:#9af1d9;box-shadow:0 0 10px rgba(100,238,210,.22)}
+.heat-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:9px;color:var(--muted);font-size:9px}.heat-legend i{width:9px;height:9px;border-radius:3px;background:rgba(145,174,185,.09)}
+.finance-chart{margin-top:10px}.viz-key{display:flex;gap:13px;flex-wrap:wrap;font-size:9px;color:var(--muted)}.viz-key span{display:flex;align-items:center;gap:5px}.viz-key i{width:7px;height:7px;border-radius:50%;background:#9af1d9}.viz-key span+span i{background:#a995ff}
+@media(max-width:520px){.viz-grid{grid-template-columns:1fr}.viz-panel.wide{grid-column:auto}.radar-wrap{min-height:190px}}
 
 </style>
 </head>
@@ -318,6 +337,13 @@ h2{margin-bottom:12px}
   </div>
  </section>
  <section id="analytics" class="view hidden">
+  <div class="card hero"><div class="eyebrow">NEX / LIVE DATA</div><h2>Пульс системы</h2><div class="sub">Твоя динамика в реальных данных</div></div>
+  <div class="viz-grid">
+   <div class="viz-panel"><div class="viz-label">LIFE RADAR</div><div class="viz-sub">Баланс шести сфер</div><div class="radar-wrap" id="lifeRadar"></div></div>
+   <div class="viz-panel"><div class="viz-label">NEX PULSE</div><div class="viz-value" id="pulseScore">0</div><div class="viz-sub">Действий за 30 дней</div><div class="bar" style="margin-top:15px"><i id="pulseBar" style="width:0%"></i></div><div class="viz-sub" id="pulseCaption" style="margin-top:10px">Пока недостаточно данных</div></div>
+   <div class="viz-panel wide"><div class="row"><div><div class="viz-label">ACTIVITY MAP</div><div class="viz-sub">Последние 30 дней</div></div><div class="viz-sub" id="activityTotal">0 действий</div></div><div class="heatmap" id="activityMap"></div><div class="heat-legend">Меньше <i></i><i></i><i></i><i></i> Больше</div></div>
+   <div class="viz-panel wide"><div class="row"><div><div class="viz-label">MONEY FLOW</div><div class="viz-sub">Финансовый поток · 6 месяцев</div></div><div class="viz-label">₸</div></div><div class="finance-chart" id="moneyFlow"></div><div class="viz-key"><span><i></i> Доходы</span><span><i></i> Расходы</span></div></div>
+  </div>
   <div class="card"><div class="eyebrow">ДАННЫЕ И ДИНАМИКА</div><h2>Аналитика</h2><p class="muted">Сводка по твоим данным. Показатели обновляются после синхронизации.</p><div class="statrow"><div class="stat"><strong id="anHabitRate">0%</strong><span>ПРИВЫЧКИ · 7 ДНЕЙ</span></div><div class="stat"><strong id="anGoalRate">0%</strong><span>СРЕДНИЙ ПРОГРЕСС ЦЕЛЕЙ</span></div><div class="stat"><strong id="anBalance">0</strong><span>БАЛАНС · ЭТОТ МЕСЯЦ, ₸</span></div></div></div>
   <div class="card"><div class="row"><h2>Привычки</h2><span class="eyebrow">ПОСЛЕДНИЕ 7 ДНЕЙ</span></div><div id="anHabits"></div></div>
   <div class="card"><div class="row"><h2>Цели</h2><span class="eyebrow" id="anGoalSummary"></span></div><div id="anGoals"></div></div>
@@ -387,7 +413,26 @@ function renderAnalytics(){
  $('anGoalRate').textContent=avg+'%';$('anGoalSummary').textContent=`${goals.filter(g=>g.completed).length} / ${goals.length} ЗАВЕРШЕНО`;
  $('anGoals').innerHTML=goals.length?goals.map(g=>{const pct=Math.max(0,Math.min(100,Number(g.progress)||0));return `<div class="item"><div class="row"><b>${esc(g.title)}</b><span class="muted">${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${g.completed?'Завершена':g.deadline?'Срок: '+esc(g.deadline):'В процессе'}</div></div>`}).join(''):'<div class="empty">Добавь первую цель, чтобы отслеживать прогресс.</div>';
  const month=today().slice(0,7);const tx=data.transactions.filter(t=>(t.transaction_date||'').slice(0,7)===month);const income=tx.filter(t=>t.type==='income').reduce((a,t)=>a+Number(t.amount||0),0);const expense=tx.filter(t=>t.type==='expense').reduce((a,t)=>a+Number(t.amount||0),0);const net=income-expense;
- $('anMonth').textContent=new Date().toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).toUpperCase();$('anIncome').textContent=money(income);$('anExpense').textContent=money(expense);$('anNet').textContent=money(net);$('anBalance').textContent=money(net);$('anFinanceNote').textContent=tx.length?`Операций за месяц: ${tx.length}. ${net>=0?'Доходы превышают расходы.':'Расходы превышают доходы.'}`:'За этот месяц пока нет финансовых операций.';
+ $('anMonth').textContent=new Date().toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).toUpperCase();$('anIncome').textContent=money(income);$('anExpense').textContent=money(expense);$('anNet').textContent=money(net);$('anBalance').textContent=money(net);$('anFinanceNote').textContent=tx.length?`Операций за месяц: ${tx.length}. ${net>=0?'Доходы превышают расходы.':'Расходы превышают доходы.'}`:'За этот месяц пока нет финансовых операций.';drawNexVisuals();
+}
+function drawNexVisuals(){
+ const cats=[['Свобода','freedom'],['Тело','body'],['Разум','mind'],['Финансы','wealth'],['Смысл','purpose'],['Дисциплина','discipline']];
+ const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+ const logs=data.logs.filter(x=>x.completed&&days.includes(x.log_date));
+ const active=data.habits.filter(h=>h.is_active!==false);
+ const goals=data.goals||[];
+ const vals=cats.map(([name,key])=>{const hs=active.filter(h=>h.category===key);const ids=new Set(hs.map(h=>h.id));const possible=hs.length*7;const done=data.logs.filter(l=>l.completed&&ids.has(l.habit_id)&&l.log_date>=days[days.length-7]).length;const habitScore=possible?Math.min(100,done/possible*100):0;const gs=goals.filter(g=>g.category===key);const goalScore=gs.length?gs.reduce((a,g)=>a+Math.max(0,Math.min(100,Number(g.progress)||0)),0)/gs.length:0;return Math.round(hs.length||gs.length?(habitScore*(hs.length?0.65:0)+goalScore*(gs.length?0.35:1))/(hs.length?0.65:0.35):0)});
+ const cx=110,cy=105,r=76,pts=vals.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/3,rr=r*v/100;return [cx+rr*Math.cos(a),cy+rr*Math.sin(a)]});
+ let grid='';for(const f of [.25,.5,.75,1]){const ps=Array.from({length:6},(_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `${cx+r*f*Math.cos(a)},${cy+r*f*Math.sin(a)}`}).join(' ');grid+=`<polygon points="${ps}" fill="none" stroke="rgba(151,194,199,.19)" stroke-width="1"/>`}
+ const axes=Array.from({length:6},(_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<line x1="${cx}" y1="${cy}" x2="${cx+r*Math.cos(a)}" y2="${cy+r*Math.sin(a)}" stroke="rgba(151,194,199,.16)"/>`}).join('');
+ const labels=cats.map(([n],i)=>{const a=-Math.PI/2+i*Math.PI/3;return `<text x="${cx+ (r+20)*Math.cos(a)}" y="${cy+(r+20)*Math.sin(a)+3}" fill="#9ab9c4" font-size="8" text-anchor="middle">${n}</text>`}).join('');
+ $('lifeRadar').innerHTML=`<svg viewBox="0 0 220 220" role="img" aria-label="Радар шести сфер жизни">${grid}${axes}<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="rgba(91,222,200,.18)" stroke="#83e8d4" stroke-width="2" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#b2fff0"/>`).join('')}${labels}</svg>`;
+ const total=days.reduce((a,d)=>a+logs.filter(l=>l.log_date===d).length+data.transactions.filter(t=>t.transaction_date===d).length+data.journal_entries.filter(j=>j.entry_date===d).length,0);
+ const score=Math.min(100,Math.round(total/60*100));$('pulseScore').textContent=String(total);$('pulseBar').style.width=score+'%';$('pulseCaption').textContent=total?'Привычки, финансы и записи':'Пока нет активности за этот период';
+ $('activityTotal').textContent=total+' действий';$('activityMap').innerHTML=days.map(d=>{const n=logs.filter(l=>l.log_date===d).length+data.transactions.filter(t=>t.transaction_date===d).length+data.journal_entries.filter(j=>j.entry_date===d).length;const level=n===0?0:n===1?1:n===2?2:n<=4?3:4;return `<div class="heat-cell" data-level="${level}" title="${d}: ${n} действий"></div>`}).join('');
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({key,label:d.toLocaleDateString('ru-RU',{month:'short'}),inc:0,exp:0})}months.forEach(m=>data.transactions.filter(t=>(t.transaction_date||'').slice(0,7)===m.key).forEach(t=>{if(t.type==='income')m.inc+=Number(t.amount)||0;else m.exp+=Number(t.amount)||0}));
+ const max=Math.max(1,...months.flatMap(m=>[m.inc,m.exp]));const W=320,H=142,L=8,R=8,T=8,B=22;const x=i=>L+i*(W-L-R)/5;const y=v=>H-B-(v/max)*(H-T-B);const line=(k)=>months.map((m,i)=>`${i===0?'M':'L'}${x(i)},${y(m[k])}`).join(' ');
+ $('moneyFlow').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Доходы и расходы за шесть месяцев"><defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83e8d4" stop-opacity=".25"/><stop offset="1" stop-color="#83e8d4" stop-opacity="0"/></linearGradient></defs>${[.25,.5,.75,1].map(f=>`<line x1="${L}" y1="${y(max*f)}" x2="${W-R}" y2="${y(max*f)}" stroke="rgba(151,194,199,.12)"/>`).join('')}<path d="${line('inc')} L${x(5)},${H-B} L${x(0)},${H-B} Z" fill="url(#incomeFill)"/><path d="${line('inc')}" fill="none" stroke="#83e8d4" stroke-width="2.5" stroke-linecap="round"/> <path d="${line('exp')}" fill="none" stroke="#aa98ff" stroke-width="2.5" stroke-linecap="round"/>${months.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m.inc)}" r="3" fill="#a8f8e9"/><circle cx="${x(i)}" cy="${y(m.exp)}" r="3" fill="#aa98ff"/><text x="${x(i)}" y="${H-5}" fill="#91aab5" font-size="9" text-anchor="middle">${m.label}</text>`).join('')}</svg>`;
 }
 window.toggleHabit=(id,was)=>act(async()=>{const row={user_id:user.id,habit_id:id,log_date:today(),completed:!was};const {error}=await db.from('habit_logs').upsert(row,{onConflict:'habit_id,log_date'});if(error)throw error});
 window.deleteHabit=id=>act(()=>remove('habits',id));window.deleteRow=(t,id)=>act(()=>remove(t,id));window.setProgress=(id,v)=>act(()=>update('goals',id,{progress:Math.max(0,Math.min(100,Number(v)||0))}));window.completeGoal=id=>{const g=data.goals.find(x=>x.id===id);act(()=>update('goals',id,{completed:!g.completed,progress:g.completed?g.progress:100}))};
