@@ -5,14 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0e">
 <title>LIFE RESET — NEX</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+const auroraButton=$('toggleAurora');
+function setAuroraTheme(enabled){
+ document.body.classList.toggle('theme-aurora',enabled);
+ if(auroraButton)auroraButton.textContent=enabled?'Выключить':'Включить';
+ try{localStorage.setItem('nex-theme',enabled?'aurora':'midnight')}catch(e){}
+}
+let savedTheme='midnight';
+try{savedTheme=localStorage.getItem('nex-theme')||'midnight'}catch(e){}
+setAuroraTheme(savedTheme==='aurora');
+if(auroraButton)auroraButton.onclick=()=>setAuroraTheme(!document.body.classList.contains('theme-aurora'));
+
+</script>
 <style>
-:root{--bg:#0b0d0e;--panel:#141819;--panel2:#1b2021;--line:#2a3232;--text:#eef2ed;--muted:#8d9995;--mint:#a8e6c3;--gold:#d8b77a;--red:#e18c83}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));max-width:760px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px} .brand{letter-spacing:.18em;font-size:12px;color:var(--mint)}h1{font-size:28px;letter-spacing:-.04em;margin:5px 0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
-nav{display:flex;gap:8px;overflow:auto;padding:8px 0 18px;scrollbar-width:none}nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:24px;padding:10px 14px}nav button.active{background:var(--mint);color:#102018;border-color:var(--mint);font-weight:700}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:10px 0}.eyebrow{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.hero{padding:21px;background:linear-gradient(145deg,#182522,#121718 65%)}.hero p{color:#b5c0ba;line-height:1.5}.statrow{display:flex;gap:10px;margin-top:16px}.stat{flex:1;background:#ffffff08;border:1px solid #ffffff12;border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
-h2{font-size:19px;margin:4px 0 13px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.check{width:23px;height:23px;border:1px solid #61716a;border-radius:50%;background:transparent;color:#102018;font-size:14px}.check.done{background:var(--mint);border-color:var(--mint)}button{font:inherit;cursor:pointer}.primary{background:var(--mint);border:0;color:#102018;font-weight:700;border-radius:13px;padding:12px 15px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:10px 13px}.danger{color:var(--red)}input,textarea,select{width:100%;background:#0d1111;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);font:inherit;margin:6px 0 12px}textarea{min-height:100px;resize:vertical}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .wide{grid-column:1/-1}.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted);line-height:1.5}.bar{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--mint);border-radius:20px}.amount{font-variant-numeric:tabular-nums}.positive{color:var(--mint)}.negative{color:var(--red)}.foot{font-size:11px;color:var(--muted);text-align:center;padding:25px 8px}.toast{position:fixed;bottom:25px;left:16px;right:16px;max-width:720px;margin:auto;background:#26332d;border:1px solid #4b6858;padding:13px 16px;border-radius:14px;display:none;z-index:5}
+
+:root{
+ --bg:#0b0d14;--panel:#141824;--panel2:#1b2130;--panel3:#242c3e;
+ --line:#30394d;--text:#f1f2f7;--muted:#9ba3b7;--mint:#b7a4ff;
+ --mint-strong:#9279ee;--gold:#e4c78e;--red:#f08e9a;
+ --shadow:0 18px 48px rgba(0,0,0,.28);--radius:24px
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ margin:0 auto;max-width:780px;min-height:100vh;
+ padding:calc(12px + env(safe-area-inset-top)) 18px calc(34px + env(safe-area-inset-bottom));
+ background:radial-gradient(ellipse at 12% 0%,rgba(131,105,224,.17),transparent 34rem),var(--bg);
+ color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased
+}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 2px 20px}
+.brand{font-size:10px;letter-spacing:.25em;font-weight:800;color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.04;letter-spacing:-.06em;margin:8px 0}
+.sub{color:var(--muted);font-size:13px}
+.pill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:10px;letter-spacing:.08em;background:#151a27}
+nav{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:9px 1px 17px;margin:0 -2px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 82%,transparent)}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;white-space:nowrap;background:#151a27;color:var(--muted);border:1px solid var(--line);border-radius:13px;padding:10px 15px;font-size:13px;transition:.18s}
+nav button.active{background:var(--mint);color:#171326;border-color:var(--mint);font-weight:800;box-shadow:0 6px 22px #9279ee30}
+.card{background:linear-gradient(150deg,rgba(25,31,47,.98),rgba(18,22,34,.98));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:12px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.hero{padding:25px;background:radial-gradient(circle at 100% 0%,rgba(155,132,242,.22),transparent 52%),linear-gradient(145deg,#24223a,#151a29 75%);border-color:#494365}
+.hero h2{font-size:clamp(22px,5vw,29px);line-height:1.18;letter-spacing:-.04em;margin:10px 0}
+.hero p{color:#c2c3d2;line-height:1.65;margin:10px 0 0}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:19px}
+.stat{min-width:0;background:#ffffff08;border:1px solid #ffffff14;border-radius:17px;padding:12px}
+.stat strong{display:block;font-size:clamp(18px,5vw,24px);line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.stat span{display:block;font-size:9px;line-height:1.35;letter-spacing:.08em;color:var(--muted);margin-top:5px}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.03em;margin:4px 0 15px}
+h3{font-size:15px;margin:0 0 7px}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.check{width:28px;height:28px;flex:0 0 28px;border:1px solid #726b91;border-radius:10px;background:transparent;color:#171326;font-size:14px}
+.check.done{background:var(--mint);border-color:var(--mint)}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:wait}
+.primary{background:var(--mint);border:1px solid var(--mint);color:#171326;font-weight:800;border-radius:14px;padding:12px 17px;min-height:46px;box-shadow:0 6px 20px #9279ee25}
+.primary:active{transform:translateY(1px);filter:brightness(.96)}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:10px 14px;min-height:42px}
+.danger{color:var(--red)}
+input,textarea,select{display:block;width:100%;min-width:0;max-width:100%;appearance:none;background:#0e121d;border:1px solid #343d53;border-radius:15px;padding:13px 14px;color:var(--text);font:16px/1.4 inherit;margin:7px 0 15px;outline:none;box-shadow:inset 0 1px 0 #ffffff05}
+input,textarea,select{font-family:inherit}
+input::placeholder,textarea::placeholder{color:#788197;opacity:1}
+input:focus,textarea:focus,select:focus{border-color:var(--mint-strong);box-shadow:0 0 0 3px #9279ee22}
+textarea{min-height:112px;resize:vertical}
+label{display:block;font-size:12px;font-weight:650;letter-spacing:.015em;color:#b3b8ca;margin-top:4px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.formgrid>div{min-width:0}
+.formgrid .wide{grid-column:1/-1}
+.formgrid input,.formgrid select{width:100%;min-width:0}
+.hidden{display:none!important}
+.empty{text-align:center;padding:26px 12px;color:var(--muted);line-height:1.6}
+.bar{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint-strong),var(--mint));border-radius:20px}
+.amount{font-variant-numeric:tabular-nums}
+.positive{color:var(--mint)}.negative{color:var(--red)}
+.foot{font-size:11px;color:var(--muted);text-align:center;padding:26px 8px}
+.foot button{margin-top:9px}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:720px;margin:auto;background:#29243e;border:1px solid #5c4f83;color:var(--text);padding:14px 17px;border-radius:15px;display:none;z-index:10;box-shadow:var(--shadow)}
+@media(max-width:520px){body{padding-left:14px;padding-right:14px}.card{padding:17px;border-radius:20px}.formgrid{grid-template-columns:minmax(0,1fr)}.formgrid .wide{grid-column:auto}.statrow{gap:7px}.stat{padding:10px 9px}.stat span{font-size:8px}.row{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* NEX AURORA theme */
+body.theme-aurora{
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(63,225,190,.20),transparent 31rem),
+  radial-gradient(ellipse at 94% 18%,rgba(119,104,255,.22),transparent 29rem),
+  radial-gradient(ellipse at 55% 100%,rgba(40,147,205,.13),transparent 34rem),
+  #080e17;
+ --bg:#080e17;--panel:#101b27;--panel2:#172638;--panel3:#20364a;
+ --line:#294456;--text:#effaff;--muted:#91a9b8;--mint:#8ef0d0;
+ --mint-strong:#48cbb5;--gold:#b8d9ff;--red:#ff929e;
+}
+body.theme-aurora .card{
+ background:linear-gradient(145deg,rgba(18,39,51,.88),rgba(12,24,37,.94));
+ border-color:rgba(112,202,205,.22);backdrop-filter:blur(14px)
+}
+body.theme-aurora .hero{
+ background:
+  radial-gradient(ellipse at 95% 0%,rgba(95,255,211,.23),transparent 48%),
+  radial-gradient(ellipse at 0% 100%,rgba(115,112,255,.18),transparent 55%),
+  linear-gradient(135deg,#14343a,#101d31 75%);
+ border-color:rgba(119,232,211,.35)
+}
+body.theme-aurora nav button{background:rgba(16,30,44,.88);border-color:#294456}
+body.theme-aurora nav button.active{background:var(--mint);color:#06231e;box-shadow:0 0 22px rgba(94,241,205,.28)}
+body.theme-aurora input,body.theme-aurora textarea,body.theme-aurora select{background:rgba(5,17,27,.78);border-color:#2c4a5c}
+body.theme-aurora .primary{box-shadow:0 0 22px rgba(94,241,205,.18)}
+.theme-choice{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel2);margin:12px 0}
+.theme-swatch{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:radial-gradient(circle at 20% 20%,#8ef0d0,transparent 48%),linear-gradient(135deg,#102e3a,#171b39);border:1px solid #4a8f91}
+.theme-choice .muted{font-size:12px}
+
 </style>
 </head>
 <body>
@@ -20,30 +127,30 @@ h2{font-size:19px;margin:4px 0 13px}h3{font-size:15px;margin:0 0 7px}.muted{colo
 <section id="auth" class="card">
  <div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h2 id="authTitle">Войти в систему</h2>
  <p class="muted" style="font-size:13px;line-height:1.5">Создай аккаунт или войди. Данные будут привязаны к твоему аккаунту и доступны на других устройствах.</p>
- <label>Электронная почта</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
- <label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Не менее 6 символов">
+ <label>Электронная почта</label><input id="email" type="email" autocomplete="email" placeholder="Электронная почта">
+ <label>Пароль</label><input id="password" type="password" autocomplete="current-password" placeholder="Пароль">
  <div class="row"><button class="primary" id="authSubmit">Войти</button><button class="secondary" id="toggleAuth">Регистрация</button></div>
  <p class="muted" id="authMsg" style="font-size:12px"></p>
 </section>
 <main id="app" class="hidden">
  <nav id="tabs">
-  <button class="active" data-tab="home">Обзор</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="profile">Мой профиль</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX AI</button><button data-tab="settings">Настройки</button>
+  <button class="active" data-tab="home">Обзор</button><button data-tab="habits">Привычки</button><button data-tab="goals">Цели</button><button data-tab="wealth">Финансы</button><button data-tab="journal">Дневник</button><button data-tab="mind">Достижения</button><button data-tab="profile">Мой профиль</button><button data-tab="analytics">Аналитика</button><button data-tab="nexai">NEX ИИ</button><button data-tab="settings">Настройки</button>
  </nav>
  <section id="home" class="view">
   <div class="card hero"><div class="eyebrow">ТВОЯ ТОЧКА ОТСЧЁТА</div><h2>Свобода начинается с выбора.</h2><p>Не нужно становиться другим человеком за один день. Достаточно сделать следующий честный шаг.</p><div class="statrow"><div class="stat"><strong id="todayCount">0</strong><span>ПРИВЫЧЕК СЕГОДНЯ</span></div><div class="stat"><strong id="goalCount">0</strong><span>АКТИВНЫХ ЦЕЛЕЙ</span></div><div class="stat"><strong id="balance">0</strong><span>БАЛАНС, ₸</span></div></div></div>
   <div class="card"><div class="row"><h2>Сегодня</h2><span class="eyebrow" id="todayDate"></span></div><div id="homeHabits"></div></div>
   <div class="card"><div class="row"><h2>Сферы жизни</h2><span class="eyebrow">NEX / 06</span></div><div class="item"><b>СВОБОДА</b><div class="sub">Свобода выбора и действий</div></div><div class="item"><b>ТЕЛО</b><div class="sub">Тело, энергия, здоровье</div></div><div class="item"><b>РАЗУМ</b><div class="sub">Мышление и знания</div></div><div class="item"><b>ФИНАНСЫ</b><div class="sub">Деньги и устойчивость</div></div><div class="item"><b>ПРЕДНАЗНАЧЕНИЕ</b><div class="sub">Цели и смысл</div></div><div class="item"><b>ДИСЦИПЛИНА</b><div class="sub">Система и последовательность</div></div></div>
  </section>
- <section id="habits" class="view hidden"><div class="card"><div class="eyebrow">ДИСЦИПЛИНА / ТЕЛО / РАЗУМ</div><h2>Привычки</h2><div class="formgrid"><div class="wide"><label>Название</label><input id="habitTitle" placeholder="Например, тренировка"></div><div><label>Сфера жизни</label><select id="habitCategory"><option value="discipline">Дисциплина</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="purpose">Предназначение</option><option value="freedom">Свобода</option></select></div><div style="display:flex;align-items:end"><button class="primary" style="width:100%" id="addHabit">Добавить</button></div></div></div><div class="card"><div class="row"><h2>Мой список</h2><span class="eyebrow" id="habitProgress"></span></div><div id="habitList"></div></div></section>
- <section id="goals" class="view hidden"><div class="card"><div class="eyebrow">ПРЕДНАЗНАЧЕНИЕ</div><h2>Цели</h2><label>Название цели</label><input id="goalTitle" placeholder="Чего хочу достичь?"><label>Описание</label><textarea id="goalDesc" placeholder="Зачем это важно?"></textarea><div class="formgrid"><div><label>Сфера жизни</label><select id="goalCategory"><option value="purpose">Предназначение</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="freedom">Свобода</option><option value="discipline">Дисциплина</option></select></div><div><label>Дедлайн</label><input id="goalDeadline" type="date"></div></div><button class="primary" id="addGoal">Добавить цель</button></div><div class="card"><h2>Мои цели</h2><div id="goalList"></div></div></section>
- <section id="wealth" class="view hidden"><div class="card"><div class="eyebrow">ФИНАНСЫ</div><h2>Финансы</h2><div class="statrow"><div class="stat"><strong id="incomeTotal">0</strong><span>ДОХОДЫ, ₸</span></div><div class="stat"><strong id="expenseTotal">0</strong><span>РАСХОДЫ, ₸</span></div></div><label>Операция</label><input id="txTitle" placeholder="Например, зарплата"><div class="formgrid"><div><label>Сумма, ₸</label><input id="txAmount" type="number" min="1" placeholder="0"></div><div><label>Тип</label><select id="txType"><option value="expense">Расход</option><option value="income">Доход</option></select></div></div><button class="primary" id="addTx">Сохранить операцию</button></div><div class="card"><h2>История</h2><div id="txList"></div></div></section>
- <section id="journal" class="view hidden"><div class="card"><div class="eyebrow">РАЗУМ</div><h2>Дневник</h2><label>Заголовок</label><input id="journalTitle" placeholder="Название записи (необязательно)"><label>Что сегодня произошло?</label><textarea id="journalContent" placeholder="Мысли, выводы, события..."></textarea><button class="primary" id="addJournal">Сохранить запись</button></div><div class="card"><h2>Мои записи</h2><div id="journalList"></div></div></section>
- <section id="mind" class="view hidden"><div class="card"><div class="eyebrow">РАЗУМ / PROGRESS</div><h2>Достижения</h2><p class="muted">Здесь будут собираться важные этапы твоего пути.</p><div id="achievementList"></div></div></section>
+ <section id="habits" class="view hidden"><div class="card"><div class="eyebrow">ДИСЦИПЛИНА / ТЕЛО / РАЗУМ</div><h2>Привычки</h2><div class="formgrid"><div class="wide"><label>Название</label><input id="habitTitle" placeholder="Название привычки"></div><div><label>Сфера жизни</label><select id="habitCategory"><option value="discipline">Дисциплина</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="purpose">Предназначение</option><option value="freedom">Свобода</option></select></div><div style="display:flex;align-items:end"><button class="primary" style="width:100%" id="addHabit">Добавить</button></div></div></div><div class="card"><div class="row"><h2>Мой список</h2><span class="eyebrow" id="habitProgress"></span></div><div id="habitList"></div></div></section>
+ <section id="goals" class="view hidden"><div class="card"><div class="eyebrow">ПРЕДНАЗНАЧЕНИЕ</div><h2>Цели</h2><label>Название цели</label><input id="goalTitle" placeholder="Название цели"><label>Описание</label><textarea id="goalDesc" placeholder="Зачем это важно?"></textarea><div class="formgrid"><div><label>Сфера жизни</label><select id="goalCategory"><option value="purpose">Предназначение</option><option value="body">Тело</option><option value="mind">Разум</option><option value="wealth">Финансы</option><option value="freedom">Свобода</option><option value="discipline">Дисциплина</option></select></div><div><label>Дедлайн</label><input id="goalDeadline" type="date"></div></div><button class="primary" id="addGoal">Добавить цель</button></div><div class="card"><h2>Мои цели</h2><div id="goalList"></div></div></section>
+ <section id="wealth" class="view hidden"><div class="card"><div class="eyebrow">ФИНАНСЫ</div><h2>Финансы</h2><div class="statrow"><div class="stat"><strong id="incomeTotal">0</strong><span>ДОХОДЫ, ₸</span></div><div class="stat"><strong id="expenseTotal">0</strong><span>РАСХОДЫ, ₸</span></div></div><label>Операция</label><input id="txTitle" placeholder="Название операции"><div class="formgrid"><div><label>Сумма, ₸</label><input id="txAmount" type="number" min="1" placeholder="0"></div><div><label>Тип</label><select id="txType"><option value="expense">Расход</option><option value="income">Доход</option></select></div></div><button class="primary" id="addTx">Сохранить операцию</button></div><div class="card"><h2>История</h2><div id="txList"></div></div></section>
+ <section id="journal" class="view hidden"><div class="card"><div class="eyebrow">РАЗУМ</div><h2>Дневник</h2><label>Заголовок</label><input id="journalTitle" placeholder="Заголовок записи (необязательно)"><label>Что сегодня произошло?</label><textarea id="journalContent" placeholder="Мысли, выводы, события..."></textarea><button class="primary" id="addJournal">Сохранить запись</button></div><div class="card"><h2>Мои записи</h2><div id="journalList"></div></div></section>
+ <section id="mind" class="view hidden"><div class="card"><div class="eyebrow">РАЗУМ / ДОСТИЖЕНИЯ</div><h2>Достижения</h2><p class="muted">Здесь будут собираться важные этапы твоего пути.</p><div id="achievementList"></div></div></section>
 
  <section id="profile" class="view hidden">
   <div class="card"><div class="eyebrow">ЛИЧНОСТЬ И ОРИЕНТИРЫ</div><h2>Мой профиль</h2><p class="muted">Заполни то, что считаешь важным. Профиль виден только в твоём аккаунте и синхронизируется через облако.</p>
    <label>Как тебя зовут?</label><input id="profileFullName" autocomplete="name" placeholder="Имя и фамилия">
-   <div class="formgrid"><div><label>Дата рождения</label><input id="profileBirthDate" type="date"></div><div><label>Город / страна</label><input id="profileLocation" placeholder=""></div></div>
+   <div class="formgrid"><div><label>Дата рождения</label><input id="profileBirthDate" type="text" inputmode="numeric" autocomplete="bday" placeholder="ДД.ММ.ГГГГ" maxlength="10"></div><div><label>Город / страна</label><input id="profileLocation" placeholder=""></div></div>
    <label>Мои ценности</label><textarea id="profileValues" placeholder="Что для меня действительно важно? Семья, свобода, развитие..."></textarea>
    <label>Мои принципы</label><textarea id="profilePrinciples" placeholder="По каким правилам я хочу жить и принимать решения?"></textarea>
    <label>Мои сильные стороны</label><textarea id="profileStrengths" placeholder="Качества, навыки, опыт, которыми я могу гордиться"></textarea>
@@ -54,8 +161,8 @@ h2{font-size:19px;margin:4px 0 13px}h3{font-size:15px;margin:0 0 7px}.muted{colo
   </div>
  </section>
  <section id="analytics" class="view hidden"><div class="card"><div class="eyebrow">ДАННЫЕ И ДИНАМИКА</div><h2>Аналитика</h2><p class="muted">Общая картина изменений: привычки, цели, финансы и регулярность.</p><div class="item"><b>Привычки</b><div class="sub">Выполнение и регулярность</div></div><div class="item"><b>Цели</b><div class="sub">Прогресс и завершённые этапы</div></div><div class="item"><b>Финансы</b><div class="sub">Доходы, расходы и баланс</div></div><p class="muted" style="font-size:12px">Подробные графики и сравнение периодов добавим отдельно.</p></div></section>
- <section id="nexai" class="view hidden"><div class="card"><div class="eyebrow">ЛИЧНЫЙ ИИ-ПОМОЩНИК</div><h2>NEX AI</h2><p class="muted">Помощник для анализа твоих данных, планирования следующих шагов и работы с целями.</p><div class="item"><b>Анализ ситуации</b><div class="sub">Находит закономерности и точки роста</div></div><div class="item"><b>План действий</b><div class="sub">Помогает превращать намерения в конкретные шаги</div></div><div class="item"><b>Работа с системой</b><div class="sub">В будущем сможет обновлять привычки, цели и записи по твоим командам</div></div><p class="muted" style="font-size:12px">ИИ пока не подключён. Этот раздел является заготовкой.</p></div></section>
- <section id="settings" class="view hidden"><div class="card"><div class="eyebrow">УПРАВЛЕНИЕ СИСТЕМОЙ</div><h2>Настройки</h2><div class="item"><b>Аккаунт и синхронизация</b><div class="sub">Вход, облачное хранение и подключение устройств</div></div><div class="item"><b>Резервная копия</b><div class="sub">Сохрани копию своих данных на устройство</div><button class="secondary" id="exportDataSettings">Скачать резервную копию</button></div><div class="item"><b>Безопасность</b><div class="sub">Доступ к аккаунту и защита личных данных</div></div><button class="secondary" id="logoutSettings">Выйти из аккаунта</button></div></section>
+ <section id="nexai" class="view hidden"><div class="card"><div class="eyebrow">ЛИЧНЫЙ ИИ-ПОМОЩНИК</div><h2>NEX ИИ</h2><p class="muted">Помощник для анализа твоих данных, планирования следующих шагов и работы с целями.</p><div class="item"><b>Анализ ситуации</b><div class="sub">Находит закономерности и точки роста</div></div><div class="item"><b>План действий</b><div class="sub">Помогает превращать намерения в конкретные шаги</div></div><div class="item"><b>Работа с системой</b><div class="sub">В будущем сможет обновлять привычки, цели и записи по твоим командам</div></div><p class="muted" style="font-size:12px">ИИ пока не подключён. Этот раздел является заготовкой.</p></div></section>
+ <section id="settings" class="view hidden"><div class="card"><div class="eyebrow">УПРАВЛЕНИЕ СИСТЕМОЙ</div><h2>Настройки</h2><div class="item"><b>Аккаунт и синхронизация</b><div class="sub">Вход, облачное хранение и подключение устройств</div></div><div class="item"><b>Резервная копия</b><div class="sub">Сохрани копию своих данных на устройство</div><button class="secondary" id="exportDataSettings">Скачать резервную копию</button></div><div class="item"><b>Безопасность</b><div class="sub">Доступ к аккаунту и защита личных данных</div></div><div class="item"><b>Оформление</b><div class="sub">Выбери атмосферу своей системы</div><div class="theme-choice"><div class="theme-swatch"></div><div style="flex:1"><b>Северное сияние</b><div class="muted">Холодный свет, бирюза и космическая глубина</div></div><button class="secondary" id="toggleAurora">Включить</button></div></div><button class="secondary" id="logoutSettings">Выйти из аккаунта</button></div></section>
  <div class="foot">NEX · LIFE RESET · Твои данные принадлежат тебе.<br><button class="secondary" id="exportData">Скачать резервную копию</button> <button class="secondary" id="logout">Выйти</button></div>
 </main>
 <div class="toast" id="toast"></div>
@@ -70,6 +177,8 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(Number(n)||0);
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
 function status(s){$('syncState').textContent=s}
+function toISODate(value){const v=String(value||'').trim();if(!v)return null;let m=v.match(/^(\\d{2})\\.(\\d{2})\\.(\\d{4})$/);if(m){const iso=`${m[3]}-${m[2]}-${m[1]}`;const d=new Date(iso+'T00:00:00');return d.toISOString().slice(0,10)===iso?iso:null}if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v)){const d=new Date(v+'T00:00:00');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===v?v:null}return null}
+function fromISODate(value){if(!value)return '';const m=String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})/);return m?`${m[3]}.${m[2]}.${m[1]}`:''}
 function categoryName(v){return ({freedom:'Свобода',body:'Тело',mind:'Разум',wealth:'Финансы',purpose:'Предназначение',discipline:'Дисциплина'})[v]||'Дисциплина'}
 function esc(s=''){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showAuth(){ $('auth').classList.remove('hidden');$('app').classList.add('hidden') }
@@ -78,8 +187,8 @@ $('toggleAuth').onclick=()=>{registerMode=!registerMode;$('authTitle').textConte
 $('authSubmit').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){$('authMsg').textContent='Укажи email и пароль минимум из 6 символов.';return}status('ПОДКЛЮЧЕНИЕ…');$('authSubmit').disabled=true;try{let r=registerMode?await db.auth.signUp({email,password,options:{emailRedirectTo:'https://skip-nex.github.io/life-reset/'}}):await db.auth.signInWithPassword({email,password});if(r.error)throw r.error;if(registerMode&&!r.data.session){$('authMsg').textContent='Аккаунт создан. Подтверди email по ссылке из письма, затем войди.';status('ЖДЁТ ПОДТВЕРЖДЕНИЯ')}else{user=r.data.user;await loadAll();showApp();toast('Синхронизация подключена')} }catch(e){$('authMsg').textContent=e.message||'Не удалось войти';status('ОШИБКА')}finally{$('authSubmit').disabled=false}};
 async function loadAll(){status('СИНХРОНИЗАЦИЯ…');const tables=['habits','habit_logs','goals','transactions','journal_entries','achievements'];for(const t of tables){const {data:d,error}=await db.from(t).select('*').order(t==='habit_logs'?'log_date':t==='transactions'?'transaction_date':t==='journal_entries'?'entry_date':t==='achievements'?'unlocked_at':'created_at',{ascending:false});if(error)throw new Error(t+': '+error.message);data[t==='habit_logs'?'logs':t]=d||[]}const {data:profile,error:profileError}=await db.from('profiles').select('*').eq('id',user.id).maybeSingle();if(profileError)throw new Error('Профиль: '+profileError.message);data.profile=profile||null;fillProfile();status('ОБЛАКО СИНХРОНИЗИРОВАНО');render()}
 const profileFields={full_name:'profileFullName',birth_date:'profileBirthDate',location:'profileLocation',values_text:'profileValues',principles:'profilePrinciples',strengths:'profileStrengths',interests:'profileInterests',future_self:'profileFuture',current_focus:'profileFocus'};
-function fillProfile(){const p=data.profile||{};for(const [field,id] of Object.entries(profileFields))$(id).value=p[field]||'';$('profileStatus').textContent=data.profile?'Профиль загружен из облака':'Новый профиль'}
-$('saveProfile').onclick=async()=>{const row={id:user.id,updated_at:new Date().toISOString()};for(const [field,id] of Object.entries(profileFields)){const value=$(id).value.trim();row[field]=value||null}try{$('saveProfile').disabled=true;$('profileStatus').textContent='Сохранение…';status('СОХРАНЕНИЕ…');const {data:saved,error}=await db.from('profiles').upsert(row,{onConflict:'id'}).select().single();if(error)throw error;data.profile=saved;fillProfile();$('profileStatus').textContent='Сохранено в облако';status('ОБЛАКО СИНХРОНИЗИРОВАНО');toast('Профиль сохранён')}catch(e){$('profileStatus').textContent='Не удалось сохранить';status('ОШИБКА');toast('Профиль: '+(e.message||'ошибка сохранения'))}finally{$('saveProfile').disabled=false}};
+function fillProfile(){const p=data.profile||{};for(const [field,id] of Object.entries(profileFields))$(id).value=field==='birth_date'?fromISODate(p[field]):(p[field]||'');$('profileStatus').textContent=data.profile?'Профиль загружен из облака':'Новый профиль'}
+$('saveProfile').onclick=async()=>{const row={id:user.id,updated_at:new Date().toISOString()};for(const [field,id] of Object.entries(profileFields)){const value=$(id).value.trim();row[field]=field==='birth_date'?(toISODate(value)): (value||null)}if($('profileBirthDate').value.trim()&&!row.birth_date){toast('Укажи дату в формате ДД.ММ.ГГГГ');return}try{$('saveProfile').disabled=true;$('profileStatus').textContent='Сохранение…';status('СОХРАНЕНИЕ…');const {data:saved,error}=await db.from('profiles').upsert(row,{onConflict:'id'}).select().single();if(error)throw error;data.profile=saved;fillProfile();$('profileStatus').textContent='Сохранено в облако';status('ОБЛАКО СИНХРОНИЗИРОВАНО');toast('Профиль сохранён')}catch(e){$('profileStatus').textContent='Не удалось сохранить';status('ОШИБКА');toast('Профиль: '+(e.message||'ошибка сохранения'))}finally{$('saveProfile').disabled=false}};
 async function insert(table,row){const {data:d,error}=await db.from(table).insert({...row,user_id:user.id}).select().single();if(error)throw error;return d}
 async function update(table,id,patch){const {error}=await db.from(table).update(patch).eq('id',id);if(error)throw error}
 async function remove(table,id){const {error}=await db.from(table).delete().eq('id',id);if(error)throw error}
